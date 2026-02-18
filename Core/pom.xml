@@ -23,6 +23,16 @@
 
   <dependencies>
     <dependency>
+      <groupId>dk.sdu.cbse</groupId>
+      <artifactId>Common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>dk.sdu.cbse</groupId>
+      <artifactId>Player</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-controls</artifactId>
       <version>21.0.2</version>
