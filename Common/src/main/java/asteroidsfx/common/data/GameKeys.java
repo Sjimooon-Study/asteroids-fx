@@ -1,4 +1,4 @@
-package dk.sdu.cbse.common.data;
+package asteroidsfx.common.data;
 
 public class GameKeys {
     private static boolean[] keys;

@@ -1,9 +1,9 @@
-package dk.sdu.cbse.player;
+package asteroidsfx.player;
 
-import dk.sdu.cbse.common.data.Entity;
-import dk.sdu.cbse.common.data.GameData;
-import dk.sdu.cbse.common.data.World;
-import dk.sdu.cbse.common.services.IGamePluginService;
+import asteroidsfx.common.data.Entity;
+import asteroidsfx.common.data.GameData;
+import asteroidsfx.common.data.World;
+import asteroidsfx.common.services.IGamePluginService;
 
 public class PlayerPlugin implements IGamePluginService {
     private Entity player;

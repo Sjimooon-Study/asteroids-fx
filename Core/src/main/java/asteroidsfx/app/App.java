@@ -1,4 +1,4 @@
-package dk.sdu.cbse.app;
+package asteroidsfx.app;
 
 import javafx.application.Application;
 import javafx.stage.Stage;

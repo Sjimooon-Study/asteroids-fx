@@ -1,4 +1,4 @@
-package dk.sdu.cbse.common.data;
+package asteroidsfx.common.data;
 
 import java.io.Serializable;
 import java.util.UUID;

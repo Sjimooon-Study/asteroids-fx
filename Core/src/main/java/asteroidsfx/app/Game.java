@@ -1,19 +1,19 @@
-package dk.sdu.cbse.app;
+package asteroidsfx.app;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import dk.sdu.cbse.common.data.Entity;
-import dk.sdu.cbse.common.data.GameData;
-import dk.sdu.cbse.common.data.GameKeys;
-import dk.sdu.cbse.common.data.World;
-import dk.sdu.cbse.common.services.IEntityProcessingService;
-import dk.sdu.cbse.common.services.IGamePluginService;
-import dk.sdu.cbse.common.services.IPostEntityProcessingService;
-import dk.sdu.cbse.player.PlayerControlSystem;
-import dk.sdu.cbse.player.PlayerPlugin;
+import asteroidsfx.common.data.Entity;
+import asteroidsfx.common.data.GameData;
+import asteroidsfx.common.data.GameKeys;
+import asteroidsfx.common.data.World;
+import asteroidsfx.common.services.IEntityProcessingService;
+import asteroidsfx.common.services.IGamePluginService;
+import asteroidsfx.common.services.IPostEntityProcessingService;
+import asteroidsfx.player.PlayerControlSystem;
+import asteroidsfx.player.PlayerPlugin;
 
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;

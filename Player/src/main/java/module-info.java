@@ -1,9 +1,9 @@
-import dk.sdu.cbse.common.services.IEntityProcessingService;
-import dk.sdu.cbse.common.services.IGamePluginService;
+import asteroidsfx.common.services.IEntityProcessingService;
+import asteroidsfx.common.services.IGamePluginService;
 
 module Player {
     requires Common;
-    provides IGamePluginService with dk.sdu.cbse.player.PlayerPlugin;
-    provides IEntityProcessingService with dk.sdu.cbse.player.PlayerControlSystem;
-    exports dk.sdu.cbse.player;
+    provides IGamePluginService with asteroidsfx.player.PlayerPlugin;
+    provides IEntityProcessingService with asteroidsfx.player.PlayerControlSystem;
+    exports asteroidsfx.player;
 }
