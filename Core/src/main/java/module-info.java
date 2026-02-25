@@ -1,6 +1,5 @@
 module Core {
     requires Common;
-    requires Player;
     requires javafx.graphics;
     requires spring.context;
     requires spring.core;

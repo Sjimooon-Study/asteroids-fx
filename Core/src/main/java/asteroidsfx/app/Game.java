@@ -1,6 +1,5 @@
 package asteroidsfx.app;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,8 +11,6 @@ import asteroidsfx.common.data.World;
 import asteroidsfx.common.services.IEntityProcessingService;
 import asteroidsfx.common.services.IGamePluginService;
 import asteroidsfx.common.services.IPostEntityProcessingService;
-import asteroidsfx.player.PlayerControlSystem;
-import asteroidsfx.player.PlayerPlugin;
 
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
@@ -28,13 +25,14 @@ public class Game {
     private final World world = new World();
     private final Map<Entity, Polygon> polygons = new ConcurrentHashMap<>();
     private final Pane gameWindow = new Pane();
-    private final List<IGamePluginService> gamePluginServices = new ArrayList<>();
-    private final List<IEntityProcessingService> entityProcessingServiceList = new ArrayList<>();
-    private final List<IPostEntityProcessingService> postEntityProcessingServices = new ArrayList<>();
+    private final List<IGamePluginService> gamePluginServices;
+    private final List<IEntityProcessingService> entityProcessingServices;
+    private final List<IPostEntityProcessingService> postEntityProcessingServices;
 
-    Game() {
-        gamePluginServices.add((IGamePluginService)new PlayerPlugin());
-        entityProcessingServiceList.add((IEntityProcessingService)new PlayerControlSystem());
+    Game(List<IGamePluginService> gamePluginServices, List<IEntityProcessingService> entityProcessingServices, List<IPostEntityProcessingService> postEntityProcessingServices) {
+        this.gamePluginServices = gamePluginServices;
+        this.entityProcessingServices = entityProcessingServices;
+        this.postEntityProcessingServices = postEntityProcessingServices; 
     }
 
     public void start(Stage stage) {
@@ -98,7 +96,7 @@ public class Game {
     }
 
     private void update() {
-        entityProcessingServiceList.forEach(item -> item.process(gameData, world));
+        entityProcessingServices.forEach(item -> item.process(gameData, world));
         postEntityProcessingServices.forEach(item -> item.process(gameData, world));
     }
 
