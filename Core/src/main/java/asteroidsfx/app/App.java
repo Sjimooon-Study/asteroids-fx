@@ -20,6 +20,6 @@ public class App extends Application {
         
         Game game = ctx.getBean(Game.class);
         game.start(stage);
-        game.render();    
+        game.render();
     }
 }
