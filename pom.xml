@@ -130,5 +130,6 @@
     <module>Core</module>
     <module>Player</module>
     <module>Common</module>
+    <module>Asteroids</module>
   </modules>
 </project>
