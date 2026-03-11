@@ -14,7 +14,14 @@ Add these configurations and tasks to the '.vscode' directory in the root to hav
     "configurations": [
         {
             "type": "java",
-            "name": "Debug (Maven)",
+            "name": "Debug (Attach)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 8000
+        },
+        {
+            "type": "java",
+            "name": "Debug (Maven No Build)",
             "request": "attach",
             "hostName": "localhost",
             "port": 8000,
@@ -22,11 +29,19 @@ Add these configurations and tasks to the '.vscode' directory in the root to hav
         },
         {
             "type": "java",
-            "name": "Debug (Clean Maven)",
+            "name": "Debug (Maven Build)",
             "request": "attach",
             "hostName": "localhost",
             "port": 8000,
-            "preLaunchTask": "mvncleanexec"
+            "preLaunchTask": "mvnexecinstall"
+        },
+        {
+            "type": "java",
+            "name": "Debug (Maven Clean Build)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 8000,
+            "preLaunchTask": "mvnexeccleaninstall"
         }
     ]
 }
@@ -39,10 +54,16 @@ Add these configurations and tasks to the '.vscode' directory in the root to hav
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "mvninstall",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["install", "-DskipTests"]
+        },
+        {
             "label": "mvncleaninstall",
             "type": "shell",
             "command": "mvn",
-            "args": ["clean", "install"]
+            "args": ["clean", "install", "-DskipTests"]
         },
         {
             "label": "mvnexec",
@@ -63,14 +84,24 @@ Add these configurations and tasks to the '.vscode' directory in the root to hav
                     "background": {
                         "activeOnStart": true,
                         "beginsPattern": ".",
-                        "endsPattern": ".",
+                        "endsPattern": "Listening for transport dt_socket at address:",
                     }
                 }
             ]
         },
         {
-            "label": "mvnexecclean",
+            "label": "mvnexecinstall",
             "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "mvninstall",
+                "mvnexec"
+            ]
+        },
+        {
+            "label": "mvnexeccleaninstall",
+            "type": "shell",
+            "dependsOrder": "sequence",
             "dependsOn": [
                 "mvncleaninstall",
                 "mvnexec"
