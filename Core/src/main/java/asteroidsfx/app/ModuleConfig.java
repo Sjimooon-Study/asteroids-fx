@@ -5,19 +5,17 @@ import java.util.ServiceLoader;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 
 import asteroidsfx.common.services.IEntityProcessingService;
 import asteroidsfx.common.services.IGamePluginService;
 import asteroidsfx.common.services.IPostEntityProcessingService;
 
+// Java-based container configuration.
 @Configuration
+@Import(Game.class)
 public class ModuleConfig {
     public ModuleConfig() {
-    }
-
-    @Bean
-    public Game game() {
-        return new Game(getGamePluginServices(), getEntityProcessingServices(), getPostEntityProcessingServices());
     }
 
     @Bean

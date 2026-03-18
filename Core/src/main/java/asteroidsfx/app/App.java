@@ -2,6 +2,7 @@ package asteroidsfx.app;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class App extends Application {
