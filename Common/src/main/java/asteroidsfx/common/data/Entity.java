@@ -25,7 +25,7 @@ public class Entity implements Serializable {
     }
 
     public void setX(double x) {
-        this.x =x;
+        this.x = x;
     }
 
     public double getX() {

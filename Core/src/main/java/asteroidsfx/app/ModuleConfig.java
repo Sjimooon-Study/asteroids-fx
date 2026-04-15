@@ -15,9 +15,6 @@ import asteroidsfx.common.services.IPostEntityProcessingService;
 @Configuration
 @Import(Game.class)
 public class ModuleConfig {
-    public ModuleConfig() {
-    }
-
     @Bean
     public List<IGamePluginService> getGamePluginServices() {
         return ServiceLoader.load(IGamePluginService.class).stream().map(ServiceLoader.Provider::get).toList();
