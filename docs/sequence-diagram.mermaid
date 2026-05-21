@@ -1,14 +1,14 @@
 sequenceDiagram
     participant Game
 
+    create participant IContext
+    Game->>+IContext: Create
+    IContext-->>Game: Created
+
     %%participant IGameModuleService@{ "type" : "collections" }
     %%participant IProcessingService@{ "type" : "collections" }
     participant IGameModuleService
     participant IProcessingService
-
-    create participant IContext
-    Game->>+IContext: Create
-    IContext-->>Game: Created
 
     Game->>+IGameModuleService: start(context)
     IGameModuleService->>+IContext: addEntities()
@@ -21,7 +21,7 @@ sequenceDiagram
 
     loop Run game
         Game->>+IProcessingService: process(context)
-        Note over IProcessingService: The processing service runs its logic. The context<br/>can be used to read and alter the state of the<br/>game, e.g. moving an entity.
+        Note over IContext,IProcessingService: The processing service runs its logic. The context<br/>can be used to read and alter the state of the<br/>game, e.g. moving an entity.
         IProcessingService-->>-Game: Return
         Game->>Game: Render entities
         Game->>+IContext: update()
@@ -29,8 +29,8 @@ sequenceDiagram
         IContext-->>-Game: Return
     end
 
+    Game->>+IGameModuleService: stop(context)
+    IGameModuleService-->>-Game: Return
+
     destroy IContext
     Game-xIContext: Destroy
-
-    Game->>+IGameModuleService: stop()
-    IGameModuleService-->>-Game: Return
