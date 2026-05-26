@@ -1,33 +1,48 @@
 package asteroidsfx.player;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import asteroidsfx.common.data.GameData;
-import asteroidsfx.common.data.GameKeys;
-import asteroidsfx.common.data.World;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import asteroidsfx.common.data.*;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 public class PlayerControlSystemTest {
-    GameData gameData = new GameData();
-    private World world = new World();
-    PlayerEntity playerEntity = new PlayerEntity(gameData);
-    PlayerControlSystem sut = new PlayerControlSystem();
-
-    private final double startX = playerEntity.getX();
-    private final double startY = playerEntity.getY();
+    private final PlayerControlSystem sut = new PlayerControlSystem();
     private final double startRotation = 90;
+
+    @Mock
+    private IContext context;
+
+    @Mock
+    private IWorld world;
+
+    private PlayerEntity playerEntity;
+    private double startX;
+    private double startY;
 
     @BeforeEach
     public void setUp() {
-        world.addEntity(playerEntity);
+        when(context.getDisplayInfo()).thenReturn(new DisplayInfo());
+        when(context.getWorld()).thenReturn(world);
+        when(context.getKeys()).thenReturn(new GameKeys());
 
-        playerEntity.setX(startX);
-        playerEntity.setY(startY);
+        playerEntity = new PlayerEntity(context.getDisplayInfo());
         playerEntity.setRotation(startRotation);
+        startX = playerEntity.getX();
+        startY = playerEntity.getY();
+
+        when(world.getEntities(PlayerEntity.class)).thenReturn(List.of(playerEntity));
     }
 
     @Test
@@ -35,10 +50,10 @@ public class PlayerControlSystemTest {
         // Arrange.
 
         // Act.
-        gameData.getKeys().setKey(GameKeys.UP, true);
-        sut.process(gameData, world);
-        gameData.getKeys().setKey(GameKeys.UP, false);
-        sut.process(gameData, world);
+        context.getKeys().setKey(GameKeys.Key.UP, true);
+        sut.process(context);
+        context.getKeys().setKey(GameKeys.Key.UP, false);
+        sut.process(context);
 
         // Assert.
         assertEquals(startX, playerEntity.getX());
@@ -52,10 +67,10 @@ public class PlayerControlSystemTest {
         playerEntity.setRotation(rotation);
 
         // Act.
-        gameData.getKeys().setKey(GameKeys.UP, true);
-        sut.process(gameData, world);
-        gameData.getKeys().setKey(GameKeys.UP, false);
-        sut.process(gameData, world);
+        context.getKeys().setKey(GameKeys.Key.UP, true);
+        sut.process(context);
+        context.getKeys().setKey(GameKeys.Key.UP, false);
+        sut.process(context);
 
         // Assert.
         assertEquals(startX + Math.cos(Math.toRadians(rotation)), playerEntity.getX());
@@ -67,10 +82,10 @@ public class PlayerControlSystemTest {
         // Arrange.
 
         // Act.
-        gameData.getKeys().setKey(GameKeys.LEFT, true);
-        sut.process(gameData, world);
-        gameData.getKeys().setKey(GameKeys.LEFT, false);
-        sut.process(gameData, world);
+        context.getKeys().setKey(GameKeys.Key.LEFT, true);
+        sut.process(context);
+        context.getKeys().setKey(GameKeys.Key.LEFT, false);
+        sut.process(context);
 
         // Assert.
         assertEquals(startRotation, playerEntity.getRotation() + 5);
@@ -81,10 +96,10 @@ public class PlayerControlSystemTest {
         // Arrange.
 
         // Act.
-        gameData.getKeys().setKey(GameKeys.RIGHT, true);
-        sut.process(gameData, world);
-        gameData.getKeys().setKey(GameKeys.RIGHT, false);
-        sut.process(gameData, world);
+        context.getKeys().setKey(GameKeys.Key.RIGHT, true);
+        sut.process(context);
+        context.getKeys().setKey(GameKeys.Key.RIGHT, false);
+        sut.process(context);
 
         // Assert.
         assertEquals(startRotation, playerEntity.getRotation() - 5);

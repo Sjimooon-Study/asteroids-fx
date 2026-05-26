@@ -1,14 +1,31 @@
 package asteroidsfx.player;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.Test;
 
-import asteroidsfx.common.data.GameData;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import asteroidsfx.common.data.DisplayInfo;
+import asteroidsfx.common.data.IContext;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 public class PlayerEntityTest {
-    GameData gameData = new GameData();
-    PlayerEntity sut = new PlayerEntity(gameData);
+    @Mock
+    private IContext context;
+
+    private static PlayerEntity sut;
+
+    @BeforeEach
+    void setUp() {
+        when(context.getDisplayInfo()).thenReturn(new DisplayInfo());
+
+        sut = new PlayerEntity(context.getDisplayInfo());
+    }
 
     @Test
     public void testSetCoordinates() {

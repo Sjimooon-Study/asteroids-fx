@@ -1,51 +1,49 @@
 package asteroidsfx.player;
 
-import asteroidsfx.common.data.Entity;
-import asteroidsfx.common.data.GameData;
-import asteroidsfx.common.data.GameKeys;
-import asteroidsfx.common.data.World;
-import asteroidsfx.common.services.IEntityProcessingService;
+import asteroidsfx.common.data.*;
+import asteroidsfx.common.services.IProcessingService;
 
-public class PlayerControlSystem implements IEntityProcessingService {
+public class PlayerControlSystem implements IProcessingService {
     @Override
-    public void process(GameData gameData, World world) {
-        for (Entity player : world.getEntities(PlayerEntity.class)) {
-            if (gameData.getKeys().isDown(GameKeys.LEFT)) {
-                player.setRotation(player.getRotation() - 5);                
-            }
-            
-            if (gameData.getKeys().isDown(GameKeys.RIGHT)) {
-                player.setRotation(player.getRotation() + 5);                
+    public void process(IContext context) {
+        for (IEntity player : context.getWorld().getEntities(PlayerEntity.class)) {
+            if (context.getKeys().isDown(GameKeys.Key.LEFT)) {
+                player.setRotation(player.getRotation() - 5);
             }
 
-            if (gameData.getKeys().isDown(GameKeys.UP)) {
-                double changeX = Math.cos(Math.toRadians(player.getRotation()));
-                double changeY = Math.sin(Math.toRadians(player.getRotation()));
+            if (context.getKeys().isDown(GameKeys.Key.RIGHT)) {
+                player.setRotation(player.getRotation() + 5);
+            }
+
+            if (context.getKeys().isDown(GameKeys.Key.UP)) {
+                double radians = Math.toRadians(player.getRotation());
+                double changeX = Math.cos(radians);
+                double changeY = Math.sin(radians);
                 player.setX(player.getX() + changeX);
                 player.setY(player.getY() + changeY);
             }
 
-            // if(gameData.getKeys().isDown(GameKeys.SPACE)) {                
+            // if(context.getKeys().isDown(GameKeys.Key.SPACE)) {
             //     getBulletSPIs().stream().findFirst().ifPresent(
-            //             spi -> {world.addEntity(spi.createBullet(player, gameData));}
+            //             spi -> {world.addEntity(spi.createBullet(player, context));}
             //     );
             // }
-            
+
             if (player.getX() < 0) {
                 player.setX(1);
             }
 
-            if (player.getX() > gameData.getDisplayWidth()) {
-                player.setX(gameData.getDisplayWidth()-1);
+            if (player.getX() > context.getDisplayInfo().getDisplayWidth()) {
+                player.setX(context.getDisplayInfo().getDisplayWidth() - 1);
             }
 
             if (player.getY() < 0) {
                 player.setY(1);
             }
 
-            if (player.getY() > gameData.getDisplayHeight()) {
-                player.setY(gameData.getDisplayHeight()-1);
-            }                          
+            if (player.getY() > context.getDisplayInfo().getDisplayHeight()) {
+                player.setY(context.getDisplayInfo().getDisplayHeight() - 1);
+            }
         }
     }
 }

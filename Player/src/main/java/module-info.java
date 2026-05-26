@@ -1,9 +1,14 @@
-import asteroidsfx.common.services.IEntityProcessingService;
-import asteroidsfx.common.services.IGamePluginService;
+import asteroidsfx.common.services.IProcessingService;
+import asteroidsfx.common.services.IGameModuleService;
+import asteroidsfx.player.PlayerModule;
 
 module Player {
     requires Common;
-    provides IGamePluginService with asteroidsfx.player.PlayerPlugin;
-    provides IEntityProcessingService with asteroidsfx.player.PlayerControlSystem;
+
+    provides IGameModuleService with PlayerModule;
+    provides IProcessingService with asteroidsfx.player.PlayerControlSystem;
+
+    opens asteroidsfx.player to org.mockito;
+
     exports asteroidsfx.player;
 }

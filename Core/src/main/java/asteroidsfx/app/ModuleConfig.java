@@ -7,26 +7,26 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
-import asteroidsfx.common.services.IEntityProcessingService;
-import asteroidsfx.common.services.IGamePluginService;
-import asteroidsfx.common.services.IPostEntityProcessingService;
+import asteroidsfx.common.services.IProcessingService;
+import asteroidsfx.common.services.IGameModuleService;
+import asteroidsfx.common.services.IPostProcessingService;
 
 // Java-based container configuration.
 @Configuration
 @Import(Game.class)
 public class ModuleConfig {
     @Bean
-    public List<IGamePluginService> getGamePluginServices() {
-        return ServiceLoader.load(IGamePluginService.class).stream().map(ServiceLoader.Provider::get).toList();
+    public List<IGameModuleService> getGamePluginServices() {
+        return ServiceLoader.load(IGameModuleService.class).stream().map(ServiceLoader.Provider::get).toList();
     }
 
     @Bean
-    public List<IEntityProcessingService> getEntityProcessingServices() {
-        return ServiceLoader.load(IEntityProcessingService.class).stream().map(ServiceLoader.Provider::get).toList();
+    public List<IProcessingService> getEntityProcessingServices() {
+        return ServiceLoader.load(IProcessingService.class).stream().map(ServiceLoader.Provider::get).toList();
     }
 
     @Bean
-    public List<IPostEntityProcessingService> getPostEntityProcessingServices() {
-        return ServiceLoader.load(IPostEntityProcessingService.class).stream().map(ServiceLoader.Provider::get).toList();
+    public List<IPostProcessingService> getPostEntityProcessingServices() {
+        return ServiceLoader.load(IPostProcessingService.class).stream().map(ServiceLoader.Provider::get).toList();
     }
 }

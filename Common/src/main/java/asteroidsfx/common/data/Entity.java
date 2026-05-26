@@ -1,58 +1,63 @@
 package asteroidsfx.common.data;
 
-import java.io.Serializable;
 import java.util.UUID;
 
-public class Entity implements Serializable {
-    private final UUID ID = UUID.randomUUID();
-    
+public abstract class Entity implements IEntity {
+    private final UUID id = UUID.randomUUID();
+
+    protected double radius;
+    protected double x;
+    protected double y;
+    protected double rotation;
+
     private double[] polygonCoordinates;
-    private double x;
-    private double y;
-    private double rotation;
-    private float radius;
 
-    public String getID() {
-        return ID.toString();
+    @Override
+    public UUID getId() {
+        return id;
     }
 
-    public void setPolygonCoordinates(double... coordinates) {
-        this.polygonCoordinates = coordinates;
-    }
-
+    @Override
     public double[] getPolygonCoordinates() {
         return polygonCoordinates;
     }
 
-    public void setX(double x) {
-        this.x = x;
+    protected void setPolygonCoordinates(double... coordinates) {
+        polygonCoordinates = coordinates;
     }
 
+    @Override
+    public double getRadius() {
+        return radius;
+    }
+
+    @Override
     public double getX() {
         return x;
     }
 
-    public void setY(double y) {
-        this.y = y;
+    @Override
+    public void setX(double x) {
+        this.x = x;
     }
 
+    @Override
     public double getY() {
         return y;
     }
 
-    public void setRotation(double rotation) {
-        this.rotation = rotation;
+    @Override
+    public void setY(double y) {
+        this.y = y;
     }
 
+    @Override
     public double getRotation() {
         return rotation;
     }
 
-    public void setRadius(float radius) {
-        this.radius = radius;
-    }
-        
-    public float getRadius() {
-        return this.radius;
+    @Override
+    public void setRotation(double rotation) {
+        this.rotation = rotation;
     }
 }

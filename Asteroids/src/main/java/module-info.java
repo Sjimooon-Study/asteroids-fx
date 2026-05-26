@@ -1,8 +1,9 @@
-import asteroidsfx.common.services.IEntityProcessingService;
-import asteroidsfx.common.services.IGamePluginService;
+import asteroidsfx.asteroids.AsteroidsModule;
+import asteroidsfx.common.services.IProcessingService;
+import asteroidsfx.common.services.IGameModuleService;
 
 module Asteriods {
     requires Common;
-    provides IGamePluginService with asteroidsfx.asteroids.AsteroidsPlugin;
-    provides IEntityProcessingService with asteroidsfx.asteroids.AsteroidProcessor;
+    provides IGameModuleService with AsteroidsModule;
+    provides IProcessingService with asteroidsfx.asteroids.AsteroidProcessor;
 }

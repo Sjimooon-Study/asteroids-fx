@@ -4,14 +4,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import asteroidsfx.common.data.Entity;
-import asteroidsfx.common.data.GameData;
-import asteroidsfx.common.data.GameKeys;
-import asteroidsfx.common.data.World;
-import asteroidsfx.common.services.IEntityProcessingService;
-import asteroidsfx.common.services.IGamePluginService;
-import asteroidsfx.common.services.IPostEntityProcessingService;
-
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -20,19 +12,24 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-public class Game {
-    private final GameData gameData = new GameData();
-    private final World world = new World();
-    private final Map<Entity, Polygon> polygons = new ConcurrentHashMap<>();
-    private final Pane gameWindow = new Pane();
-    private final List<IGamePluginService> gamePluginServices;
-    private final List<IEntityProcessingService> entityProcessingServices;
-    private final List<IPostEntityProcessingService> postEntityProcessingServices;
+import asteroidsfx.common.data.*;
+import asteroidsfx.common.services.IProcessingService;
+import asteroidsfx.common.services.IGameModuleService;
+import asteroidsfx.common.services.IPostProcessingService;
 
-    Game(List<IGamePluginService> gamePluginServices, List<IEntityProcessingService> entityProcessingServices, List<IPostEntityProcessingService> postEntityProcessingServices) {
-        this.gamePluginServices = gamePluginServices;
-        this.entityProcessingServices = entityProcessingServices;
-        this.postEntityProcessingServices = postEntityProcessingServices; 
+public class Game implements AutoCloseable {
+    private final IContext context = new Context();
+    private final List<IGameModuleService> gameModuleServices;
+    private final List<IProcessingService> processingServices;
+    private final List<IPostProcessingService> postProcessingServices;
+
+    private final Pane gameWindow = new Pane();
+    private final Map<IEntity, Polygon> polygons = new ConcurrentHashMap<>();
+
+    Game(List<IGameModuleService> gameModuleServices, List<IProcessingService> processingServices, List<IPostProcessingService> postProcessingServices) {
+        this.gameModuleServices = gameModuleServices;
+        this.processingServices = processingServices;
+        this.postProcessingServices = postProcessingServices;
     }
 
     public void start(Stage stage) {
@@ -43,37 +40,40 @@ public class Game {
         Scene scene = new Scene(gameWindow);
         scene.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.LEFT)) {
-                gameData.getKeys().setKey(GameKeys.LEFT, true);
+                context.getKeys().setKey(GameKeys.Key.LEFT, true);
             }
             if (event.getCode().equals(KeyCode.RIGHT)) {
-                gameData.getKeys().setKey(GameKeys.RIGHT, true);
+                context.getKeys().setKey(GameKeys.Key.RIGHT, true);
             }
             if (event.getCode().equals(KeyCode.UP)) {
-                gameData.getKeys().setKey(GameKeys.UP, true);
+                context.getKeys().setKey(GameKeys.Key.UP, true);
             }
             if (event.getCode().equals(KeyCode.SPACE)) {
-                gameData.getKeys().setKey(GameKeys.SPACE, true);
+                context.getKeys().setKey(GameKeys.Key.SPACE, true);
             }
         });
         scene.setOnKeyReleased(event -> {
             if (event.getCode().equals(KeyCode.LEFT)) {
-                gameData.getKeys().setKey(GameKeys.LEFT, false);
+                context.getKeys().setKey(GameKeys.Key.LEFT, false);
             }
             if (event.getCode().equals(KeyCode.RIGHT)) {
-                gameData.getKeys().setKey(GameKeys.RIGHT, false);
+                context.getKeys().setKey(GameKeys.Key.RIGHT, false);
             }
             if (event.getCode().equals(KeyCode.UP)) {
-                gameData.getKeys().setKey(GameKeys.UP, false);
+                context.getKeys().setKey(GameKeys.Key.UP, false);
             }
             if (event.getCode().equals(KeyCode.SPACE)) {
-                gameData.getKeys().setKey(GameKeys.SPACE, false);
+                context.getKeys().setKey(GameKeys.Key.SPACE, false);
             }
         });
 
-        for (IGamePluginService iGamePlugin : gamePluginServices) {
-            iGamePlugin.start(gameData, world);
+        // Trigger startup of game modules.
+        for (IGameModuleService gameModuleService : gameModuleServices) {
+            gameModuleService.start(context);
         }
-        for (Entity entity : world.getEntities()) {
+
+        // Create entity polygons for initial entities.
+        for (IEntity entity : context.getWorld().getEntities()) {
             Polygon polygon = new Polygon(entity.getPolygonCoordinates());
             polygons.put(entity, polygon);
             gameWindow.getChildren().add(polygon);
@@ -84,32 +84,48 @@ public class Game {
         stage.show();
     }
 
+    @Override
+    public void close() {
+        // Trigger shutdown of game modules.
+        for (IGameModuleService gameModuleService : gameModuleServices) {
+            gameModuleService.stop(context);
+        }
+    }
+
     public void render() {
         new AnimationTimer() {
             @Override
             public void handle(long now) {
                 update();
                 draw();
-                gameData.getKeys().update();
+                context.getKeys().update();
             }
         }.start();
     }
 
+    /**
+     * Execute a full processing cycle.
+     */
     private void update() {
-        entityProcessingServices.forEach(item -> item.process(gameData, world));
-        postEntityProcessingServices.forEach(item -> item.process(gameData, world));
+        processingServices.forEach(item -> item.process(context));
+        postProcessingServices.forEach(item -> item.process(context));
     }
 
+    /**
+     * Draw entity polygons in the game window.
+     */
     private void draw() {
-        polygons.keySet().forEach(polygonEntity -> {
-            if (!world.getEntities().contains(polygonEntity)) {
-                Polygon removedPolygon = polygons.get(polygonEntity);
-                polygons.remove(polygonEntity);
+        // Remove entity polygons that are no longer present in the world.
+        polygons.keySet().forEach(entity -> {
+            if (!context.getWorld().getEntities().contains(entity)) {
+                Polygon removedPolygon = polygons.get(entity);
+                polygons.remove(entity);
                 gameWindow.getChildren().remove(removedPolygon);
             }
         });
 
-        world.getEntities().forEach(entity -> {
+        // Update position and orientation of all entities.
+        context.getWorld().getEntities().forEach(entity -> {
             Polygon polygon = polygons.get(entity);
             if (polygon == null) {
                 polygon = new Polygon(entity.getPolygonCoordinates());

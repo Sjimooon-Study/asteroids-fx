@@ -1,13 +1,13 @@
 package asteroidsfx.player;
 
+import asteroidsfx.common.data.DisplayInfo;
 import asteroidsfx.common.data.Entity;
-import asteroidsfx.common.data.GameData;
 
 public class PlayerEntity extends Entity {
-    public PlayerEntity(GameData gameData) {
-        this.setPolygonCoordinates(-5,-5,10,0,-5,5);
-        this.setX(gameData.getDisplayWidth() / 2);
-        this.setY(gameData.getDisplayHeight() / 2);
-        this.setRadius(8);
+    public PlayerEntity(DisplayInfo displayInfo) {
+        setPolygonCoordinates(-5,-5,10,0,-5,5);
+        x = displayInfo.getDisplayWidth() / 2.;
+        y = displayInfo.getDisplayHeight() / 2.;
+        radius = 8;
     }
 }

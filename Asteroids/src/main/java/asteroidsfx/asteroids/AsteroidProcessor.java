@@ -1,14 +1,13 @@
 package asteroidsfx.asteroids;
 
-import asteroidsfx.common.data.Entity;
-import asteroidsfx.common.data.GameData;
-import asteroidsfx.common.data.World;
-import asteroidsfx.common.services.IEntityProcessingService;
+import asteroidsfx.common.data.IEntity;
+import asteroidsfx.common.data.IContext;
+import asteroidsfx.common.services.IProcessingService;
 
-public class AsteroidProcessor implements IEntityProcessingService {
+public class AsteroidProcessor implements IProcessingService {
     @Override
-    public void process(GameData gameData, World world) {
-        for (Entity asteroid : world.getEntities(AsteroidEntity.class)) {
+    public void process(IContext context) {
+        for (IEntity asteroid : context.getWorld().getEntities(AsteroidEntity.class)) {
             double changeX = Math.cos(Math.toRadians(asteroid.getRotation()));
             double changeY = Math.sin(Math.toRadians(asteroid.getRotation()));
 
@@ -16,20 +15,20 @@ public class AsteroidProcessor implements IEntityProcessingService {
             double newY = asteroid.getY() + changeY * 0.5;
 
             if (newX < 0) {
-                newX = newX - gameData.getDisplayWidth();
+                newX = newX - context.getDisplayInfo().getDisplayWidth();
             }
             else {
-                int displayWidth = gameData.getDisplayWidth();
+                int displayWidth = context.getDisplayInfo().getDisplayWidth();
                 if (newX > displayWidth) {
                     newX = newX % displayWidth;
                 }
             }
 
             if (newY < 0) {
-                newY = newY - gameData.getDisplayHeight();
+                newY = newY - context.getDisplayInfo().getDisplayHeight();
             }
             else {
-                int displayHeight = gameData.getDisplayHeight();
+                int displayHeight = context.getDisplayInfo().getDisplayHeight();
                 if (newY > displayHeight) {
                     newY = newY % displayHeight;
                 }

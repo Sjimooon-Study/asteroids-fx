@@ -4,41 +4,47 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class World {
-    private final Map<String, Entity> entityMap = new ConcurrentHashMap<>();
+public class World implements IWorld {
+    private final Map<UUID, IEntity> entities = new ConcurrentHashMap<>();
 
-    public String addEntity(Entity entity) {
-        entityMap.put(entity.getID(), entity);
-        return entity.getID();
+    @Override
+    public UUID addEntity(IEntity entity) {
+        entities.put(entity.getId(), entity);
+
+        return entity.getId();
     }
 
-    public void removeEntity(String entityID) {
-        entityMap.remove(entityID);
+    @Override
+    public void removeEntity(UUID entityId) {
+        entities.remove(entityId);
     }
 
-    public void removeEntity(Entity entity) {
-        entityMap.remove(entity.getID());
+    @Override
+    public void removeEntity(IEntity entity) {
+        entities.remove(entity.getId());
     }
 
-    public Collection<Entity> getEntities() {
-        return entityMap.values();
+    @Override
+    public Collection<IEntity> getEntities() {
+        return entities.values();
     }
 
-    public <E extends Entity> List<Entity> getEntities(Class<E>... entityTypes) {
-        List<Entity> r = new ArrayList<>();
-        for (Entity e : getEntities()) {
-            for (Class<E> entityType : entityTypes) {
-                if (entityType.equals(e.getClass())) {
-                    r.add(e);
-                }
+    @Override
+    public <E extends IEntity> List<IEntity> getEntities(Class<E> entityType) {
+        List<IEntity> r = new ArrayList<>();
+        for (IEntity e : getEntities()) {
+            if (entityType.equals(e.getClass())) {
+                r.add(e);
             }
         }
+
         return r;
     }
 
-    public Entity getEntity(String ID) {
-        return entityMap.get(ID);
+    public IEntity getEntity(UUID Id) {
+        return entities.get(Id);
     }
 }

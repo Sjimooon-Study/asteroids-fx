@@ -1,3 +1,7 @@
+import asteroidsfx.common.services.IGameModuleService;
+import asteroidsfx.common.services.IPostProcessingService;
+import asteroidsfx.common.services.IProcessingService;
+
 module Core {
     requires javafx.graphics;
     requires spring.context;
@@ -8,7 +12,7 @@ module Core {
 
     opens asteroidsfx.app to javafx.graphics,spring.core,spring.context,spring.beans;
 
-    uses asteroidsfx.common.services.IGamePluginService;
-    uses asteroidsfx.common.services.IEntityProcessingService;
-    uses asteroidsfx.common.services.IPostEntityProcessingService;
+    uses IGameModuleService;
+    uses IProcessingService;
+    uses IPostProcessingService;
 }
