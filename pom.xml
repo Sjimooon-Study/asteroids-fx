@@ -249,5 +249,6 @@
     <module>Core</module>
     <module>Player</module>
     <module>Asteroids</module>
+    <module>Collision</module>
   </modules>
 </project>
