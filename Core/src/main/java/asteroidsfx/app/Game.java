@@ -1,7 +1,9 @@
 package asteroidsfx.app;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 import javafx.animation.AnimationTimer;
@@ -12,11 +14,14 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import org.springframework.stereotype.Component;
+
 import asteroidsfx.common.data.*;
 import asteroidsfx.common.services.IProcessingService;
 import asteroidsfx.common.services.IGameModuleService;
 import asteroidsfx.common.services.IPostProcessingService;
 
+@Component
 public class Game implements AutoCloseable {
     private final IContext context = new Context();
     private final List<IGameModuleService> gameModuleServices;
@@ -26,13 +31,19 @@ public class Game implements AutoCloseable {
     private final Pane gameWindow = new Pane();
     private final Map<IEntity, Polygon> polygons = new ConcurrentHashMap<>();
 
-    Game(List<IGameModuleService> gameModuleServices, List<IProcessingService> processingServices, List<IPostProcessingService> postProcessingServices) {
-        this.gameModuleServices = gameModuleServices;
-        this.processingServices = processingServices;
-        this.postProcessingServices = postProcessingServices;
+    private boolean isClosed = false;
+
+    Game(Optional<List<IGameModuleService>> gameModuleServices,
+         Optional<List<IProcessingService>> processingServices,
+         Optional<List<IPostProcessingService>> postProcessingServices) {
+        // The service collection are optional so that the Core can start even without any services being resolved.
+        // This will the case if e.g. not having any modules that provide postprocessing services.
+        this.gameModuleServices = gameModuleServices.orElse(new ArrayList<>());
+        this.processingServices = processingServices.orElse(new ArrayList<>());
+        this.postProcessingServices = postProcessingServices.orElse(new ArrayList<>());
     }
 
-    public void start(Stage stage) {
+    public void show(Stage stage) {
         Text text = new Text(10, 20, "Score: 0");
         gameWindow.setPrefSize(800, 600);
         gameWindow.getChildren().add(text);
@@ -86,6 +97,10 @@ public class Game implements AutoCloseable {
 
     @Override
     public void close() {
+        if (isClosed)
+            return;
+        isClosed = true;
+
         // Trigger shutdown of game modules.
         for (IGameModuleService gameModuleService : gameModuleServices) {
             gameModuleService.stop(context);

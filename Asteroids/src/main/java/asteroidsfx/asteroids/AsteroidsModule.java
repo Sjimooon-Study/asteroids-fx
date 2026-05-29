@@ -1,9 +1,12 @@
 package asteroidsfx.asteroids;
 
+import org.springframework.stereotype.Component;
+
 import asteroidsfx.common.data.IContext;
 import asteroidsfx.common.data.IEntity;
 import asteroidsfx.common.services.IGameModuleService;
 
+@Component
 public class AsteroidsModule implements IGameModuleService {
     @Override
     public void start(IContext context) {

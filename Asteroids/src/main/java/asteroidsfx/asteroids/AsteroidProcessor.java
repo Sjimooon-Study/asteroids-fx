@@ -1,9 +1,12 @@
 package asteroidsfx.asteroids;
 
+import org.springframework.stereotype.Component;
+
 import asteroidsfx.common.data.IEntity;
 import asteroidsfx.common.data.IContext;
 import asteroidsfx.common.services.IProcessingService;
 
+@Component
 public class AsteroidProcessor implements IProcessingService {
     @Override
     public void process(IContext context) {

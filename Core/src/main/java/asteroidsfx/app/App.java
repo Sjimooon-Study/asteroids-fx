@@ -1,6 +1,7 @@
 package asteroidsfx.app;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -13,14 +14,21 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(ModuleConfig.class);
+        var context = new AnnotationConfigApplicationContext();
+        context.scan("asteroidsfx");
+        context.refresh();
 
-        for (String beanName : ctx.getBeanDefinitionNames()) {
+        for (String beanName : context.getBeanDefinitionNames()) {
             System.out.println(beanName);
         }
-        
-        Game game = ctx.getBean(Game.class);
-        game.start(stage);
+
+        stage.setOnCloseRequest(event -> {
+            Platform.exit();
+            System.exit(0);
+        });
+
+        Game game = context.getBean(Game.class);
+        game.show(stage);
         game.render();
     }
 }

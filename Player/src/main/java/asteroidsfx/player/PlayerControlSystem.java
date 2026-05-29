@@ -1,8 +1,11 @@
 package asteroidsfx.player;
 
+import org.springframework.stereotype.Component;
+
 import asteroidsfx.common.data.*;
 import asteroidsfx.common.services.IProcessingService;
 
+@Component
 public class PlayerControlSystem implements IProcessingService {
     @Override
     public void process(IContext context) {
