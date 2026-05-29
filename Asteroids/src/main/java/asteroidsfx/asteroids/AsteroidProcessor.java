@@ -11,34 +11,29 @@ public class AsteroidProcessor implements IProcessingService {
     @Override
     public void process(IContext context) {
         for (IEntity asteroid : context.getWorld().getEntities(AsteroidEntity.class)) {
-            double changeX = Math.cos(Math.toRadians(asteroid.getRotation()));
-            double changeY = Math.sin(Math.toRadians(asteroid.getRotation()));
+            asteroid.move();
 
-            double newX = asteroid.getX() + changeX * 0.5;
-            double newY = asteroid.getY() + changeY * 0.5;
-
+            var newX = asteroid.getX();
             if (newX < 0) {
-                newX = newX - context.getDisplayInfo().getDisplayWidth();
+                asteroid.setX(newX - context.getDisplayInfo().getDisplayWidth());
             }
             else {
                 int displayWidth = context.getDisplayInfo().getDisplayWidth();
                 if (newX > displayWidth) {
-                    newX = newX % displayWidth;
+                    asteroid.setX(newX % displayWidth);
                 }
             }
 
+            var newY = asteroid.getY();
             if (newY < 0) {
-                newY = newY - context.getDisplayInfo().getDisplayHeight();
+                asteroid.setY(newY - context.getDisplayInfo().getDisplayHeight());
             }
             else {
                 int displayHeight = context.getDisplayInfo().getDisplayHeight();
                 if (newY > displayHeight) {
-                    newY = newY % displayHeight;
+                    asteroid.setY(newY % displayHeight);
                 }
             }
-                
-            asteroid.setX(newX);
-            asteroid.setY(newY);
         }
     }
 }

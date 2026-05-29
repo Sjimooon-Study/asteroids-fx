@@ -8,9 +8,17 @@ import asteroidsfx.common.services.IGameModuleService;
 
 @Component
 public class AsteroidsModule implements IGameModuleService {
+    private final AsteroidFactory factory;
+
+    public AsteroidsModule(AsteroidFactory factory) {
+        this.factory = factory;
+    }
+
     @Override
     public void start(IContext context) {
-        context.getWorld().addEntity(new AsteroidEntity());
+        for (int i = 0; i < 5; i++) {
+            context.getWorld().addEntity(factory.createAsteroid(context.getDisplayInfo()));
+        }
     }
 
     @Override

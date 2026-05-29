@@ -9,6 +9,7 @@
 
   <artifactId>Asteroids</artifactId>
   <packaging>jar</packaging>
+  <name>Asteroids</name>
 
   <dependencies>
     <dependency>

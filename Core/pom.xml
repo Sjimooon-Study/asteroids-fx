@@ -11,6 +11,7 @@
 
   <artifactId>Core</artifactId>
   <packaging>jar</packaging>
+  <name>Core</name>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
