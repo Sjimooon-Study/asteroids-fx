@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import asteroidsfx.common.data.IContext;
-import asteroidsfx.common.data.IEntity;
+import asteroidsfx.common.data.IMateriel;
 import asteroidsfx.common.data.IWeapon;
 
 @Scope("prototype")
@@ -14,7 +14,7 @@ public class BulletFactory implements IWeapon, AutoCloseable {
 
     private final WeaponProcessor weaponProcessor;
 
-    private IEntity emittingEntity;
+    private IMateriel emittingMateriel;
     private int cooldown = 0;
 
     public BulletFactory(WeaponProcessor weaponProcessor) {
@@ -23,8 +23,8 @@ public class BulletFactory implements IWeapon, AutoCloseable {
     }
 
     @Override
-    public void setEmittingEntity(IEntity entity) {
-        emittingEntity = entity;
+    public void setEmittingMateriel(IMateriel materiel) {
+        emittingMateriel = materiel;
     }
 
     @Override
@@ -34,11 +34,14 @@ public class BulletFactory implements IWeapon, AutoCloseable {
         }
         cooldown = COOLDOWN;
 
-        var bullet = new BulletEntity();
-        bullet.setX(emittingEntity.getX());
-        bullet.setY(emittingEntity.getY());
-        bullet.setRotation(emittingEntity.getRotation());
+        var bullet = new BulletEntity(emittingMateriel.getTeam());
+        bullet.setX(emittingMateriel.getX());
+        bullet.setY(emittingMateriel.getY());
+        bullet.setRotation(emittingMateriel.getRotation());
+        bullet.accelerate(emittingMateriel.getRadius());
+        bullet.move();
         bullet.accelerate(2);
+        bullet.move();
 
         context.getWorld().addEntity(bullet);
     }

@@ -1,10 +1,9 @@
 package asteroidsfx.player;
 
-import asteroidsfx.common.data.Entity;
-import asteroidsfx.common.data.IContext;
-import asteroidsfx.common.data.IWeapon;
+import asteroidsfx.common.data.*;
+import asteroidsfx.common.data.IEntity;
 
-public class PlayerEntity extends Entity {
+public class PlayerEntity extends Entity implements IMateriel {
     private IWeapon weapon = null;
 
     public PlayerEntity() {
@@ -14,7 +13,10 @@ public class PlayerEntity extends Entity {
 
     public void setWeapon(IWeapon weapon) {
         this.weapon = weapon;
-        weapon.setEmittingEntity(this);
+        if (weapon == null) {
+            return;
+        }
+        weapon.setEmittingMateriel(this);
     }
 
     public void fireWeapon(IContext context) {
@@ -23,5 +25,21 @@ public class PlayerEntity extends Entity {
         }
 
         weapon.fire(context);
+    }
+
+    @Override
+    public void onCollision(IEntity entity, IContext context) {
+        if (entity instanceof IBreakable breakable) {
+            breakable.destroy(context);
+        }
+        if (entity instanceof IProjectile) {
+            setWeapon(null);
+            context.getWorld().removeEntity(this);
+        }
+    }
+
+    @Override
+    public Team getTeam() {
+        return Team.PLAYER;
     }
 }

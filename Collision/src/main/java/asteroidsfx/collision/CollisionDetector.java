@@ -20,8 +20,8 @@ public class CollisionDetector implements IPostProcessingService {
 
                 // Remove colliding entities.
                 if (isColliding(entity1, entity2)) {
-                    context.getWorld().removeEntity(entity1);
-                    context.getWorld().removeEntity(entity2);
+                    entity1.onCollision(entity2, context);
+                    entity2.onCollision(entity1, context);
                 }
             }
         }

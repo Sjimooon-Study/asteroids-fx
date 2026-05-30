@@ -25,4 +25,6 @@ public interface IEntity {
     void accelerate();
     void accelerate(double acceleration);
     void move();
+
+    default void onCollision(IEntity entity, IContext context) { }
 }

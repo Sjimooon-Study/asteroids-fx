@@ -1,8 +1,8 @@
 package asteroidsfx.asteroids;
 
-import asteroidsfx.common.data.Entity;
+import asteroidsfx.common.data.*;
 
-public class AsteroidEntity extends Entity {
+public class AsteroidEntity extends Entity implements IBreakable {
     private double rotationalMovement;
 
     public void setPolygonCoordinates(double... coordinates){
@@ -21,5 +21,18 @@ public class AsteroidEntity extends Entity {
     public void move() {
         super.move();
         super.setRotation(rotation + rotationalMovement);
+    }
+
+    @Override
+    public void onCollision(IEntity entity, IContext context) {
+        if (entity instanceof IProjectile projectile &&
+            projectile.getTeam() == Team.PLAYER) {
+            destroy(context);
+        }
+    }
+
+    @Override
+    public void destroy(IContext context) {
+        context.getWorld().removeEntity(this);
     }
 }
