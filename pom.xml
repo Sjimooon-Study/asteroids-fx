@@ -250,5 +250,6 @@
     <module>Player</module>
     <module>Asteroids</module>
     <module>Collision</module>
+    <module>Weapon</module>
   </modules>
 </project>

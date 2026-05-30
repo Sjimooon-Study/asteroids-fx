@@ -37,7 +37,7 @@ public class PlayerControlSystemTest {
         when(context.getWorld()).thenReturn(world);
         when(context.getKeys()).thenReturn(new GameKeys());
 
-        playerEntity = new PlayerEntity(context.getDisplayInfo());
+        playerEntity = new PlayerEntity();
         playerEntity.setRotation(startRotation);
         startX = playerEntity.getX();
         startY = playerEntity.getY();

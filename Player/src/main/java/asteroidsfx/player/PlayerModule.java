@@ -1,23 +1,30 @@
 package asteroidsfx.player;
 
-import java.util.UUID;
-
 import org.springframework.stereotype.Component;
 
 import asteroidsfx.common.data.IContext;
+import asteroidsfx.common.data.IWeapon;
 import asteroidsfx.common.services.IGameModuleService;
 
 @Component
 public class PlayerModule implements IGameModuleService {
-    private UUID playerEntityId;
+    private final PlayerEntity playerEntity = new PlayerEntity();
+    private final IWeapon weapon;
+
+    public PlayerModule(IWeapon weapon) {
+        this.weapon = weapon;
+    }
     
     @Override
     public void start(IContext context) {
-        playerEntityId = context.getWorld().addEntity(new PlayerEntity(context.getDisplayInfo()));
+        playerEntity.setX(context.getDisplayInfo().getDisplayWidth() / 2.);
+        playerEntity.setY(context.getDisplayInfo().getDisplayHeight() / 2.);
+        playerEntity.setWeapon(weapon);
+        context.getWorld().addEntity(playerEntity);
     }
 
     @Override
     public void stop(IContext context) {
-        context.getWorld().removeEntity(playerEntityId);
+        context.getWorld().removeEntity(playerEntity);
     }
 }

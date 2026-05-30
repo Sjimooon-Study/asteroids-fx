@@ -9,7 +9,9 @@ import asteroidsfx.common.services.IProcessingService;
 public class PlayerControlSystem implements IProcessingService {
     @Override
     public void process(IContext context) {
-        for (IEntity player : context.getWorld().getEntities(PlayerEntity.class)) {
+        for (IEntity entity : context.getWorld().getEntities(PlayerEntity.class)) {
+            var player = (PlayerEntity) entity;
+
             if (context.getKeys().isDown(GameKeys.Key.LEFT)) {
                 player.setRotation(player.getRotation() - 5);
             }
@@ -24,11 +26,9 @@ public class PlayerControlSystem implements IProcessingService {
 
             player.move();
 
-            // if(context.getKeys().isDown(GameKeys.Key.SPACE)) {
-            //     getBulletSPIs().stream().findFirst().ifPresent(
-            //             spi -> {world.addEntity(spi.createBullet(player, context));}
-            //     );
-            // }
+            if (context.getKeys().isDown(GameKeys.Key.SPACE)) {
+                player.fireWeapon(context);
+            }
 
             if (player.getX() < 0) {
                 player.setX(1);
