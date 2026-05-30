@@ -2,17 +2,21 @@ package asteroidsfx.asteroids;
 
 import java.util.Random;
 
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
 import org.springframework.stereotype.Component;
 
 import asteroidsfx.common.data.DisplayInfo;
 
 @Component
-public class AsteroidFactory {
+public class AsteroidFactory implements ApplicationContextAware {
     private final Random rnd = new Random();
+
+    private ApplicationContext applicationContext;
 
     public AsteroidEntity createAsteroid(DisplayInfo displayInfo) {
         int size = rnd.nextInt(10, 25);
-        var asteroid = new AsteroidEntity();
+        var asteroid = applicationContext.getBean(AsteroidEntity.class);
         asteroid.setPolygonCoordinates(generatePolygonCoordinates(size));
         asteroid.setRadius(size);
 
@@ -48,5 +52,10 @@ public class AsteroidFactory {
         }
 
         return polygonCoordinates;
+    }
+
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) {
+        this.applicationContext = applicationContext;
     }
 }

@@ -14,9 +14,11 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import asteroidsfx.common.data.*;
+import asteroidsfx.common.events.AddScoreEvent;
 import asteroidsfx.common.services.IProcessingService;
 import asteroidsfx.common.services.IGameModuleService;
 import asteroidsfx.common.services.IPostProcessingService;
@@ -29,8 +31,10 @@ public class Game implements AutoCloseable {
     private final List<IPostProcessingService> postProcessingServices;
 
     private final Pane gameWindow = new Pane();
+    private final Text scoreText = new Text();
     private final Map<IEntity, Polygon> polygons = new ConcurrentHashMap<>();
 
+    private int score = 0;
     private boolean isClosed = false;
 
     Game(Optional<List<IGameModuleService>> gameModuleServices,
@@ -44,10 +48,13 @@ public class Game implements AutoCloseable {
     }
 
     public void show(Stage stage) {
-        Text text = new Text(10, 20, "Score: 0");
         gameWindow.setPrefSize(800, 600);
-        gameWindow.getChildren().add(text);
-        
+
+        scoreText.setX(10);
+        scoreText.setY(20);
+        setScoreText();
+        gameWindow.getChildren().add(scoreText);
+
         Scene scene = new Scene(gameWindow);
         scene.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.LEFT)) {
@@ -118,6 +125,12 @@ public class Game implements AutoCloseable {
         }.start();
     }
 
+    @EventListener
+    public void handleAddScore(AddScoreEvent event) {
+        score += event.getScoreToAdd();
+        setScoreText();
+    }
+
     /**
      * Execute a full processing cycle.
      */
@@ -151,5 +164,9 @@ public class Game implements AutoCloseable {
             polygon.setTranslateY(entity.getY());
             polygon.setRotate(entity.getRotation());
         });
+    }
+
+    private void setScoreText() {
+        scoreText.setText("Score: " + score);
     }
 }

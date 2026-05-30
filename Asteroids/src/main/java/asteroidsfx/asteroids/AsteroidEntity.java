@@ -1,9 +1,22 @@
 package asteroidsfx.asteroids;
 
-import asteroidsfx.common.data.*;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
 
+import asteroidsfx.common.data.*;
+import asteroidsfx.common.events.AddScoreEvent;
+
+@Component
+@Scope("prototype")
 public class AsteroidEntity extends Entity implements IBreakable {
+    private final ApplicationEventPublisher applicationEventPublisher;
+
     private double rotationalMovement;
+
+    public AsteroidEntity(ApplicationEventPublisher applicationEventPublisher) {
+        this.applicationEventPublisher = applicationEventPublisher;
+    }
 
     public void setPolygonCoordinates(double... coordinates){
         super.setPolygonCoordinates(coordinates);
@@ -28,6 +41,7 @@ public class AsteroidEntity extends Entity implements IBreakable {
         if (entity instanceof IProjectile projectile &&
             projectile.getTeam() == Team.PLAYER) {
             destroy(context);
+            applicationEventPublisher.publishEvent(new AddScoreEvent(this, 1));
         }
     }
 
