@@ -32,6 +32,11 @@ public class AsteroidFactory implements ApplicationContextAware {
         return asteroid;
     }
 
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) {
+        this.applicationContext = applicationContext;
+    }
+
     private double [] generatePolygonCoordinates(double size) {
         double c1 = Math.cos(Math.PI * 2 / 5);
         double c2 = Math.cos(Math.PI / 5);
@@ -52,10 +57,5 @@ public class AsteroidFactory implements ApplicationContextAware {
         }
 
         return polygonCoordinates;
-    }
-
-    @Override
-    public void setApplicationContext(ApplicationContext applicationContext) {
-        this.applicationContext = applicationContext;
     }
 }

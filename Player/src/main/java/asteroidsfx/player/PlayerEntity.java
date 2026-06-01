@@ -3,7 +3,7 @@ package asteroidsfx.player;
 import asteroidsfx.common.data.*;
 import asteroidsfx.common.data.IEntity;
 
-public class PlayerEntity extends Entity implements IMateriel {
+public class PlayerEntity extends Entity implements IWeaponized {
     private IWeapon weapon = null;
 
     public PlayerEntity() {
@@ -19,6 +19,7 @@ public class PlayerEntity extends Entity implements IMateriel {
         weapon.setEmittingMateriel(this);
     }
 
+    @Override
     public void fireWeapon(IContext context) {
         if (weapon == null) {
             return;

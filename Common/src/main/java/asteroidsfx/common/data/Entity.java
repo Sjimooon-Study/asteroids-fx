@@ -1,5 +1,6 @@
 package asteroidsfx.common.data;
 
+import java.util.Random;
 import java.util.UUID;
 
 public abstract class Entity implements IEntity {
@@ -104,5 +105,28 @@ public abstract class Entity implements IEntity {
     public void move() {
         setX(getX() + movementX);
         setY(getY() + movementY);
+    }
+
+    public void moveToRandomEdgeLocation(DisplayInfo displayInfo) {
+        Random rnd = new Random();
+        switch (rnd.nextInt(4)) {
+            case 0:
+                setX(rnd.nextInt(displayInfo.getDisplayWidth()));
+                setY(0);
+                break;
+            case 1:
+                setX(rnd.nextInt(displayInfo.getDisplayWidth()));
+                setY(displayInfo.getDisplayHeight());
+                break;
+            case 2:
+                setX(0);
+                setY(rnd.nextInt(displayInfo.getDisplayHeight()));
+                break;
+            case 3:
+            default:
+                setX(displayInfo.getDisplayWidth());
+                setY(rnd.nextInt(displayInfo.getDisplayHeight()));
+                break;
+        }
     }
 }

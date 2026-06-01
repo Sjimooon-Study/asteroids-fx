@@ -155,7 +155,7 @@
             <argument>--module-path=mods-mvn</argument>
             <argument>--class-path=libs/*</argument>
             <argument>--add-modules=ALL-MODULE-PATH</argument>
-            <argument>asteroidsfx.app.App</argument>
+            <argument>--module=Core/asteroidsfx.app.App</argument>
           </arguments>
         </configuration>
       </plugin>
@@ -251,5 +251,6 @@
     <module>Asteroids</module>
     <module>Collision</module>
     <module>Weapon</module>
+    <module>Saucers</module>
   </modules>
 </project>

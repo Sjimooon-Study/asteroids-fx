@@ -40,8 +40,8 @@ public class Game implements AutoCloseable {
     Game(Optional<List<IGameModuleService>> gameModuleServices,
          Optional<List<IProcessingService>> processingServices,
          Optional<List<IPostProcessingService>> postProcessingServices) {
-        // The service collection are optional so that the Core can start even without any services being resolved.
-        // This will the case if e.g. not having any modules that provide postprocessing services.
+        // The service collections are optional so that the Core can start even without any services being resolved.
+        // This will be the case if, e.g. not having any modules that provide postprocessing services.
         this.gameModuleServices = gameModuleServices.orElse(new ArrayList<>());
         this.processingServices = processingServices.orElse(new ArrayList<>());
         this.postProcessingServices = postProcessingServices.orElse(new ArrayList<>());
