@@ -20,6 +20,8 @@ import static org.mockito.Mockito.when;
 public class PlayerControlSystemTest {
     private final PlayerControlSystem sut = new PlayerControlSystem();
     private final double startRotation = 90;
+    private final double startX = 10;
+    private final double startY = 10;
 
     @Mock
     private IContext context;
@@ -28,8 +30,6 @@ public class PlayerControlSystemTest {
     private IWorld world;
 
     private PlayerEntity playerEntity;
-    private double startX;
-    private double startY;
 
     @BeforeEach
     public void setUp() {
@@ -39,8 +39,8 @@ public class PlayerControlSystemTest {
 
         playerEntity = new PlayerEntity();
         playerEntity.setRotation(startRotation);
-        startX = playerEntity.getX();
-        startY = playerEntity.getY();
+        playerEntity.setX(startX);
+        playerEntity.setY(startY);
 
         when(world.getEntities(PlayerEntity.class)).thenReturn(List.of(playerEntity));
     }
@@ -56,8 +56,8 @@ public class PlayerControlSystemTest {
         sut.process(context);
 
         // Assert.
-        assertEquals(startX, playerEntity.getX());
-        assertEquals(startY + 1, playerEntity.getY());
+        assertEquals(startX, playerEntity.getX(), 0.001);
+        assertEquals(startY + getActualMovement(1), playerEntity.getY(), 0.001);
     }
 
     @ParameterizedTest
@@ -73,8 +73,12 @@ public class PlayerControlSystemTest {
         sut.process(context);
 
         // Assert.
-        assertEquals(startX + Math.cos(Math.toRadians(rotation)), playerEntity.getX());
-        assertEquals(startY + Math.sin(Math.toRadians(rotation)), playerEntity.getY());
+        var expectedX = startX + getActualMovement(Math.cos(Math.toRadians(rotation)));
+        var expectedY = startY + getActualMovement(Math.sin(Math.toRadians(rotation)));
+        var actualX = playerEntity.getX();
+        var actualY = playerEntity.getY();
+        assertEquals(expectedX, actualX, 0.001);
+        assertEquals(expectedY, actualY, 0.001);
     }
 
     @Test
@@ -103,5 +107,14 @@ public class PlayerControlSystemTest {
 
         // Assert.
         assertEquals(startRotation, playerEntity.getRotation() - 5);
+    }
+
+    /**
+     * Get movement from still for a single processing cycle.
+     * @param standardMovement Movement in unit circle.
+     * @return Actual movement for one dimension.
+     */
+    private double getActualMovement(double standardMovement) {
+        return standardMovement * 0.1;
     }
 }
