@@ -12,7 +12,7 @@ import java.util.*;
 public class SaucerControlSystem implements IProcessingService {
     private final Random rnd = new Random();
 
-    private Map<UUID, Integer> turning = Collections.emptyMap();
+    private Map<UUID, Integer> turning = new HashMap<>();
 
     @Override
     public void process(IContext context) {
@@ -20,13 +20,12 @@ public class SaucerControlSystem implements IProcessingService {
             SaucerEntity saucer = (SaucerEntity) entity;
 
             if (turning.containsKey(saucer.getId())) {
-                //var rotation = saucer.getRotation() + (rnd.nextInt(5));
                 int value = turning.get(saucer.getId());
                 if (value > 0) {
-                    saucer.setRotation(5);
+                    saucer.setRotation(saucer.getRotation() + 2);
                     value--;
                 } else {
-                    saucer.setRotation(-5);
+                    saucer.setRotation(saucer.getRotation() - 2);
                     value++;
                 }
 
@@ -34,7 +33,7 @@ public class SaucerControlSystem implements IProcessingService {
                 if (value == 0) {
                     turning.remove(saucer.getId());
                 } else {
-                    turning.put(saucer.getId(), value);
+                    turning.replace(saucer.getId(), value);
                 }
             } else {
                 // Random jittery rotation.
@@ -43,9 +42,9 @@ public class SaucerControlSystem implements IProcessingService {
                 // Small change to start making a long turn in either direction.
                 if (Math.random() < 0.01) {
                     if (rnd.nextBoolean()) {
-                        turning.put(saucer.getId(), rnd.nextInt(40, 100));
+                        turning.putIfAbsent(saucer.getId(), rnd.nextInt(40, 100));
                     } else {
-                        turning.put(saucer.getId(), -rnd.nextInt(40, 100));
+                        turning.putIfAbsent(saucer.getId(), -rnd.nextInt(40, 100));
                     }
                 }
             }
