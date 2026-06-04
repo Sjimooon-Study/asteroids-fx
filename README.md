@@ -1,4 +1,9 @@
 # AsteroidsFX
+Build the game: Run `mvn clean install -DskipTests`.
+
+Play the game: Run `mvn exec:exec -N`.
+
+WebScore microservice: Run `mvn spring-boot:run` from the WebScore directory, then go to http://localhost:8080/.
 
 ## VS Code Configuration
 Add these configurations and tasks to the '.vscode' directory in the root to have convenient debugging of the entire Maven project (with all modules running).
