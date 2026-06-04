@@ -151,7 +151,7 @@
           <workingDirectory>.</workingDirectory>
           <arguments>
             <!-- VS Code debugging -->
-            <argument>-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=127.0.0.1:5005</argument>
+            <argument>-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=127.0.0.1:8000</argument>
             <argument>--module-path=mods-mvn</argument>
             <argument>--class-path=libs/*</argument>
             <argument>--add-modules=ALL-MODULE-PATH</argument>
