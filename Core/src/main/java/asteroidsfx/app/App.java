@@ -14,7 +14,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        var context = new AnnotationConfigApplicationContext();
+        var context = new AnnotationConfigApplicationContext(WebConfig.class);
         context.scan("asteroidsfx");
         context.refresh();
 

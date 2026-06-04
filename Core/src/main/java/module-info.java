@@ -7,6 +7,7 @@ module Core {
     requires spring.beans;
     requires spring.context;
     requires spring.core;
+    requires spring.web;
 
     requires Common;
 

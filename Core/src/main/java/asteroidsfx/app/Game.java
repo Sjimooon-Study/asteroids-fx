@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
 
 import asteroidsfx.common.data.*;
 import asteroidsfx.common.events.AddScoreEvent;
@@ -34,17 +35,21 @@ public class Game implements AutoCloseable {
     private final Text scoreText = new Text();
     private final Map<IEntity, Polygon> polygons = new ConcurrentHashMap<>();
 
+    private final RestClient restClient;
+
     private int score = 0;
     private boolean isClosed = false;
 
     Game(Optional<List<IGameModuleService>> gameModuleServices,
          Optional<List<IProcessingService>> processingServices,
-         Optional<List<IPostProcessingService>> postProcessingServices) {
+         Optional<List<IPostProcessingService>> postProcessingServices,
+         RestClient restClient) {
         // The service collections are optional so that the Core can start even without any services being resolved.
         // This will be the case if, e.g. not having any modules that provide postprocessing services.
         this.gameModuleServices = gameModuleServices.orElse(new ArrayList<>());
         this.processingServices = processingServices.orElse(new ArrayList<>());
         this.postProcessingServices = postProcessingServices.orElse(new ArrayList<>());
+        this.restClient = restClient;
     }
 
     public void show(Stage stage) {
@@ -129,6 +134,7 @@ public class Game implements AutoCloseable {
     public void handleAddScore(AddScoreEvent event) {
         score += event.getScoreToAdd();
         setScoreText();
+        restClient.get().uri("/score?points=" + event.getScoreToAdd());
     }
 
     /**
