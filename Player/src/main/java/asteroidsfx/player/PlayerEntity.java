@@ -1,9 +1,8 @@
 package asteroidsfx.player;
 
 import asteroidsfx.common.data.*;
-import asteroidsfx.common.data.IEntity;
 
-public class PlayerEntity extends Entity implements IWeaponized {
+public class PlayerEntity extends Entity implements IWeaponized, IBreakable {
     private IWeapon weapon = null;
 
     public PlayerEntity() {
@@ -26,6 +25,11 @@ public class PlayerEntity extends Entity implements IWeaponized {
         }
 
         weapon.fire(context);
+    }
+
+    @Override
+    public void destroy(IContext context) {
+        context.getWorld().removeEntity(this);
     }
 
     @Override

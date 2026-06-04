@@ -43,6 +43,11 @@ public class AsteroidEntity extends Entity implements IBreakable {
             destroy(context);
             applicationEventPublisher.publishEvent(new AddScoreEvent(this, 1));
         }
+        if (entity instanceof IMateriel materiel &&
+            entity instanceof IBreakable breakable &&
+            materiel.getTeam() == Team.PLAYER) {
+            breakable.destroy(context);
+        }
     }
 
     @Override
