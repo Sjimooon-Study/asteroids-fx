@@ -17,7 +17,9 @@ public class AsteroidsModule implements IGameModuleService {
     @Override
     public void start(IContext context) {
         for (int i = 0; i < 5; i++) {
-            context.getWorld().addEntity(factory.createAsteroid(context.getDisplayInfo()));
+            var asteroid = factory.createAsteroid(context.getDisplayInfo());
+            asteroid.moveToRandomEdgeLocation(context.getDisplayInfo());
+            context.getWorld().addEntity(asteroid);
         }
     }
 
