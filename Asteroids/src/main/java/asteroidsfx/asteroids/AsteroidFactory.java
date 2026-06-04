@@ -16,7 +16,12 @@ public class AsteroidFactory implements ApplicationContextAware {
 
     public AsteroidEntity createAsteroid(DisplayInfo displayInfo) {
         int size = rnd.nextInt(10, 25);
-        var asteroid = applicationContext.getBean(AsteroidEntity.class);
+        // Not possible (Spring hasn't scanned this package to discover AsteroidEntity):
+        //var asteroid = applicationContext.getBean(AsteroidEntity.class);
+        // We must create the asteroid manually.
+        // We can't get an ApplicationEventPublisher, not even with getBean() using the ApplicationContext.
+        // This means that we are unable to count up the score, when an asteriod is destroyed.
+        var asteroid = new AsteroidEntity(null);
         asteroid.setPolygonCoordinates(generatePolygonCoordinates(size));
         asteroid.setRadius(size);
 
